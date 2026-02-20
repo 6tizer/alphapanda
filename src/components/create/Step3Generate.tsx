@@ -59,7 +59,8 @@ export function Step3Generate() {
     console.log('[Generate] Language:', actualLanguage)
     
     setTimeout(() => {
-      const content = mockGeneratedContent[outputType] || mockGeneratedContent.tweet
+      const contentType = mockGeneratedContent[outputType] || mockGeneratedContent.tweet
+      const content = contentType[actualLanguage as 'zh' | 'en'] || contentType.en
       setGeneratedContent(content)
       setEditableContent(content)
       setGenerating(false)

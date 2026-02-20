@@ -9,6 +9,12 @@
     "Macro": "Macro",
     "Meme": "Meme"
   },
+  "languageFilter": {
+    "label": "Language:",
+    "all": "All",
+    "zh": "中文",
+    "en": "English"
+  },
   "selected": "{{count}} selected",
   "createWithSelected": "Create with Selected"
 }

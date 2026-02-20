@@ -9,6 +9,12 @@
     "Macro": "宏观",
     "Meme": "Meme"
   },
+  "languageFilter": {
+    "label": "语言：",
+    "all": "全部",
+    "zh": "中文",
+    "en": "English"
+  },
   "selected": "{{count}} 个已选择",
   "createWithSelected": "使用已选创建"
 }

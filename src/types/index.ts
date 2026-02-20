@@ -3,6 +3,24 @@ export type Theme = 'light' | 'dark' | 'system'
 export type Tab = 'feed' | 'create' | 'persona' | 'profile'
 export type OutputType = 'tweet' | 'thread' | 'article' | 'opinion'
 export type GenerateLanguage = 'zh' | 'en' | 'auto'
+export type LanguageFilter = 'all' | 'zh' | 'en'
+
+export interface KOL {
+  id: string
+  username: string
+  name: string
+  avatar: string
+  language: 'zh' | 'en'
+  content: string
+  tags: string[]
+  timestamp: string
+  metrics: {
+    replies: number
+    retweets: number
+    likes: number
+    views: number
+  }
+}
 
 export interface FeedItem {
   id: string
@@ -13,6 +31,8 @@ export interface FeedItem {
   category: Category
   publishedAt: string
   url?: string
+  language: 'zh' | 'en'
+  kol?: KOL
 }
 
 export interface Persona {
