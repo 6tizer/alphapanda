@@ -2,6 +2,7 @@ export type Category = 'All' | 'DeFi' | 'AI' | 'NFT' | 'Macro' | 'Meme'
 export type Theme = 'light' | 'dark' | 'system'
 export type Tab = 'feed' | 'create' | 'persona' | 'profile'
 export type OutputType = 'tweet' | 'thread' | 'article' | 'opinion'
+export type GenerateLanguage = 'zh' | 'en' | 'auto'
 
 export interface FeedItem {
   id: string
@@ -24,4 +25,5 @@ export interface Persona {
   isCustom?: boolean
   avatarInitials: string
   accentColor: string
+  defaultLanguage?: 'zh' | 'en'
 }

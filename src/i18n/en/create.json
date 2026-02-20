@@ -6,6 +6,12 @@
     "persona": "Persona",
     "generate": "Generate"
   },
+  "language": {
+    "label": "Language",
+    "auto": "Auto",
+    "zh": "中文",
+    "en": "English"
+  },
   "step1": {
     "title": "Step 1: Choose Your Materials",
     "description": "Add trending topics or paste custom content",

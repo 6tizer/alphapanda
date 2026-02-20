@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { FeedItem, OutputType } from '../types'
+import type { FeedItem, OutputType, GenerateLanguage } from '../types'
 
 interface CreateState {
   step: 1 | 2 | 3
@@ -9,7 +9,9 @@ interface CreateState {
   outputType: OutputType
   generatedContent: string
   isGenerating: boolean
+  generateLanguage: GenerateLanguage
   setStep: (step: 1 | 2 | 3) => void
+  setGenerateLanguage: (lang: GenerateLanguage) => void
   setMaterials: (items: FeedItem[]) => void
   addMaterial: (item: FeedItem) => void
   removeMaterial: (id: string) => void
@@ -29,7 +31,9 @@ export const useCreateStore = create<CreateState>((set) => ({
   outputType: 'tweet',
   generatedContent: '',
   isGenerating: false,
+  generateLanguage: 'auto',
   setStep: (step) => set({ step }),
+  setGenerateLanguage: (lang) => set({ generateLanguage: lang }),
   setMaterials: (materials) => set({ materials }),
   addMaterial: (item) =>
     set((state) => ({
@@ -53,5 +57,6 @@ export const useCreateStore = create<CreateState>((set) => ({
       outputType: 'tweet',
       generatedContent: '',
       isGenerating: false,
+      generateLanguage: 'auto',
     }),
 }))

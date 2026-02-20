@@ -10,6 +10,7 @@ export const mockPersonas: Persona[] = [
     tags: ['Optimistic', 'Big Picture', 'Inspirational'],
     avatarInitials: 'TV',
     accentColor: '#00FFA3',
+    defaultLanguage: 'en',
   },
   {
     id: 'p2',

@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, Copy, RefreshCw, Share2, Image, Check } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useCreateStore } from '../../store/useCreateStore'
 import { usePersonaStore } from '../../store/usePersonaStore'
 import { PandaLoader } from './PandaLoader'
+import { LanguageSelector } from './LanguageSelector'
 import { mockGeneratedContent } from '../../data/mockPersonas'
 import type { OutputType } from '../../types'
 import { cn } from '../../lib/utils'
@@ -27,6 +28,8 @@ export function Step3Generate() {
     isGenerating,
     setGenerating,
     setStep,
+    generateLanguage,
+    setGenerateLanguage,
   } = useCreateStore()
   const { personas, selectedIds } = usePersonaStore()
   const [copied, setCopied] = useState(false)
@@ -34,9 +37,27 @@ export function Step3Generate() {
 
   const selectedPersonas = personas.filter((p) => selectedIds.includes(p.id))
 
+  // 计算默认语言：根据选中的 Persona 或系统默认
+  const defaultLanguage = useMemo(() => {
+    // 如果有选中的 Persona，使用第一个的默认语言
+    if (selectedPersonas.length > 0 && selectedPersonas[0].defaultLanguage) {
+      return selectedPersonas[0].defaultLanguage
+    }
+    // 否则返回系统默认（根据 i18n 当前语言）
+    return 'zh' as const
+  }, [selectedPersonas])
+
   const generate = () => {
     setGenerating(true)
     setEditableContent('')
+    
+    // 确定实际使用的语言
+    const actualLanguage = generateLanguage === 'auto' ? defaultLanguage : generateLanguage
+    
+    // TODO: 将 actualLanguage 传递给后端 API
+    // 目前使用 mock 数据，后续接入 API 时需要传递语言参数
+    console.log('[Generate] Language:', actualLanguage)
+    
     setTimeout(() => {
       const content = mockGeneratedContent[outputType] || mockGeneratedContent.tweet
       setGeneratedContent(content)
@@ -99,24 +120,32 @@ export function Step3Generate() {
         ))}
       </div>
 
-      {/* Generate button */}
-      <button
-        onClick={generate}
-        disabled={isGenerating}
-        className="w-full py-3 rounded-btn font-bold text-sm mb-4 flex items-center justify-center gap-2 transition-opacity disabled:opacity-60 text-black"
-        style={{ backgroundColor: 'var(--accent-primary)' }}
-      >
-        {isGenerating ? (
-          <>
-            <motion.span animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}>
-              🐼
-            </motion.span>
-            {t('step3.generating')}
-          </>
-        ) : (
-          <>🐼 {tCommon('generate')}</>
-        )}
-      </button>
+      {/* Generate button with language selector */}
+      <div className="flex gap-2 mb-4">
+        <LanguageSelector
+          value={generateLanguage}
+          onChange={setGenerateLanguage}
+          defaultLanguage={defaultLanguage}
+          className="flex-shrink-0"
+        />
+        <button
+          onClick={generate}
+          disabled={isGenerating}
+          className="flex-1 py-3 rounded-btn font-bold text-sm flex items-center justify-center gap-2 transition-opacity disabled:opacity-60 text-black"
+          style={{ backgroundColor: 'var(--accent-primary)' }}
+        >
+          {isGenerating ? (
+            <>
+              <motion.span animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}>
+                🐼
+              </motion.span>
+              {t('step3.generating')}
+            </>
+          ) : (
+            <>🐼 {tCommon('generate')}</>
+          )}
+        </button>
+      </div>
 
       {/* Loading */}
       <AnimatePresence>
