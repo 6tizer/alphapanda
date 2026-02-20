@@ -123,6 +123,23 @@ The app is configured for Vercel deployment:
 vercel --prod
 ```
 
+## Changelog
+
+### v1.1 (2026-02-20) - Language Selector Upgrade
+- **Language Dropdown**: Replaced simple toggle button with dropdown selector
+  - Options: Auto (follow Persona) / 中文 / English
+  - Position: Left of the Generate button
+  - Auto mode follows Persona's default language
+- **Persona Language**: Added `defaultLanguage` field to Persona type
+  - Example: The Visionary defaults to English
+- **Pro Feature Reserved**: UI placeholder for "Enter other language" (Pro)
+
+### v1.0 (2026-02-19) - Initial UI Prototype
+- 4 core modules: Feed, Create, Persona Studio, Profile
+- Responsive design (Desktop + Mobile)
+- Complete mock data
+- Zero build errors
+
 ## License
 
 MIT
