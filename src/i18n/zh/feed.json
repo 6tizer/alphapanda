@@ -1,0 +1,14 @@
+{
+  "title": "CT 热门 🔥",
+  "subtitle": "点击选择内容进行创作",
+  "categories": {
+    "All": "全部",
+    "DeFi": "DeFi",
+    "AI": "AI",
+    "NFT": "NFT",
+    "Macro": "宏观",
+    "Meme": "Meme"
+  },
+  "selected": "{{count}} 个已选择",
+  "createWithSelected": "使用已选创建"
+}

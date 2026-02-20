@@ -1,0 +1,14 @@
+{
+  "title": "Trending in CT 🔥",
+  "subtitle": "Tap to select content for creation",
+  "categories": {
+    "All": "All",
+    "DeFi": "DeFi",
+    "AI": "AI",
+    "NFT": "NFT",
+    "Macro": "Macro",
+    "Meme": "Meme"
+  },
+  "selected": "{{count}} selected",
+  "createWithSelected": "Create with Selected"
+}

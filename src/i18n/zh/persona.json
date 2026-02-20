@@ -1,0 +1,56 @@
+{
+  "title": "风格工作室 🎨",
+  "subtitle": "选择最多 3 个角色来融合你的内容风格",
+  "selected": "{{count}}/3 个角色已选择",
+  "maxReached": "（已达上限 — 选择更多将替换第一个）",
+  "customKOL": {
+    "title": "自定义 KOL",
+    "description": "学习任何 CT 账号的风格",
+    "placeholder": "@用户名",
+    "comingSoon": "v2 版本推出：AI 将学习 {{handle}} 的风格！🐼"
+  },
+  "personas": {
+    "degen": {
+      "name": "Degen Max",
+      "title": "高风险交易者",
+      "description": "100x 或归零。没有中间地带。",
+      "sample": "这个币要么让我退休，要么让我吃泡面。不管是哪种，我都在！🚀",
+      "tags": ["高风险", "meme", "100x"]
+    },
+    "analyst": {
+      "name": "Alpha Analyst",
+      "title": "链上研究员",
+      "description": "数据驱动的洞察，技术深度分析。",
+      "sample": "TVL 增长 34%，但资金费率显示空头挤压即将到来。需要谨慎。📊",
+      "tags": ["数据", "研究", "基本面"]
+    },
+    "shitposter": {
+      "name": "CT Shitposter",
+      "title": "meme 大师",
+      "description": "如果它不能让你发笑或生气，那就不值得发。",
+      "sample": "Vitalik 看着你的投资组合，摇了摇头。😂",
+      "tags": ["幽默", "讽刺", "病毒式"]
+    },
+    "whale": {
+      "name": "Whale Watcher",
+      "title": "机构视角",
+      "description": "追踪聪明钱。大额转账、ETF 流动、聪明合约。",
+      "sample": "刚刚监测到 50M USDC 转移到某交易所。机构在行动。👀",
+      "tags": ["鲸鱼", "机构", "聪明钱"]
+    },
+    "educator": {
+      "name": "DeFi Educator",
+      "title": "学习赚钱",
+      "description": "分解复杂的 DeFi 概念。线程、指南、解释。",
+      "sample": "为什么每个人都谈论 LST？线 🧵（5 分钟阅读，帮你省钱）",
+      "tags": ["教育", "线程", "DeFi"]
+    },
+    "philosopher": {
+      "name": "Crypto Philosopher",
+      "title": "宏观思想家",
+      "description": "关于金钱、社会和未来的深刻思考。",
+      "sample": "比特币不是关于快速致富。它是关于退出一个破碎的系统。🧠",
+      "tags": ["宏观", "哲学", "长期"]
+    }
+  }
+}

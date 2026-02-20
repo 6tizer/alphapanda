@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 import { useCreateStore } from '../store/useCreateStore'
 import { StepIndicator } from '../components/create/StepIndicator'
 import { Step1Materials } from '../components/create/Step1Materials'
@@ -12,6 +13,7 @@ const stepComponents = {
 }
 
 export function CreatePage() {
+  const { t } = useTranslation('create')
   const { step } = useCreateStore()
 
   const StepComponent = stepComponents[step]
@@ -21,10 +23,10 @@ export function CreatePage() {
       {/* Header */}
       <div className="mb-4">
         <h1 className="text-xl font-bold mb-0.5" style={{ color: 'var(--text-primary)' }}>
-          Content Creator ✨
+          {t('title')}
         </h1>
         <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-          Three steps to your next alpha post
+          {t('subtitle')}
         </p>
       </div>
 

@@ -1,13 +1,8 @@
-import { Sun, Moon, Monitor, Eye, EyeOff } from 'lucide-react'
 import { useState } from 'react'
+import { Sun, Moon, Monitor, Eye, EyeOff } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useTheme } from '../hooks/useTheme'
 import type { Theme } from '../types'
-
-const themeOptions: { value: Theme; label: string; icon: typeof Sun }[] = [
-  { value: 'system', label: 'System', icon: Monitor },
-  { value: 'dark', label: 'Dark', icon: Moon },
-  { value: 'light', label: 'Light', icon: Sun },
-]
 
 function ApiKeyInput({ label, placeholder }: { label: string; placeholder: string }) {
   const [value, setValue] = useState('')
@@ -46,17 +41,25 @@ const mockHistory = [
 ]
 
 export function ProfilePage() {
+  const { t } = useTranslation('profile')
+  const { t: tNav } = useTranslation('navigation')
   const { theme, setTheme } = useTheme()
+
+  const themeOptions = [
+    { value: 'system' as Theme, icon: Monitor, label: tNav('theme.system') },
+    { value: 'dark' as Theme, icon: Moon, label: tNav('theme.dark') },
+    { value: 'light' as Theme, icon: Sun, label: tNav('theme.light') },
+  ]
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-4 space-y-5">
       {/* Header */}
       <div>
         <h1 className="text-xl font-bold mb-0.5" style={{ color: 'var(--text-primary)' }}>
-          Settings ⚙️
+          {t('title')}
         </h1>
         <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-          Configure your AlphaPanda experience
+          {t('subtitle')}
         </p>
       </div>
 
@@ -66,14 +69,14 @@ export function ProfilePage() {
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border)' }}
       >
         <div>
-          <div className="font-semibold text-sm" style={{ color: 'var(--text-primary)' }}>Plan</div>
-          <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>Free tier · 10 generates/month</div>
+          <div className="font-semibold text-sm" style={{ color: 'var(--text-primary)' }}>{t('plan.title')}</div>
+          <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>{t('plan.freeDescription')}</div>
         </div>
         <span
           className="px-3 py-1 text-xs font-bold rounded-full"
           style={{ backgroundColor: 'var(--accent-secondary)', color: '#fff' }}
         >
-          FREE
+          {t('plan.badge')}
         </span>
       </div>
 
@@ -83,7 +86,7 @@ export function ProfilePage() {
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border)' }}
       >
         <div className="font-semibold text-sm mb-3" style={{ color: 'var(--text-primary)' }}>
-          Theme
+          {t('theme.title')}
         </div>
         <div className="grid grid-cols-3 gap-2">
           {themeOptions.map((opt) => {
@@ -113,15 +116,15 @@ export function ProfilePage() {
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border)' }}
       >
         <div className="font-semibold text-sm mb-1" style={{ color: 'var(--text-primary)' }}>
-          API Keys
+          {t('apiKeys.title')}
         </div>
-        <ApiKeyInput label="OpenAI API Key" placeholder="sk-..." />
-        <ApiKeyInput label="Twitter API Key" placeholder="v2 bearer token" />
+        <ApiKeyInput label={t('apiKeys.openai')} placeholder={t('apiKeys.openaiPlaceholder')} />
+        <ApiKeyInput label={t('apiKeys.twitter')} placeholder={t('apiKeys.twitterPlaceholder')} />
         <button
           className="w-full py-2.5 rounded-btn text-sm font-bold mt-1 text-black"
           style={{ backgroundColor: 'var(--accent-primary)' }}
         >
-          Save Keys
+          {t('apiKeys.save')}
         </button>
       </div>
 
@@ -131,7 +134,7 @@ export function ProfilePage() {
         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border)' }}
       >
         <div className="font-semibold text-sm mb-3" style={{ color: 'var(--text-primary)' }}>
-          Generation History
+          {t('history.title')}
         </div>
         <div className="space-y-2">
           {mockHistory.map((item) => (
@@ -144,7 +147,7 @@ export function ProfilePage() {
                 className="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0"
                 style={{ backgroundColor: 'var(--accent-secondary)', color: '#fff' }}
               >
-                {item.type}
+                {t(`history.types.${item.type}`, { defaultValue: item.type })}
               </span>
               <span className="text-xs flex-1 truncate" style={{ color: 'var(--text-primary)' }}>
                 {item.topic}

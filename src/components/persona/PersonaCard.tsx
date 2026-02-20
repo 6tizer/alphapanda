@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Check, Plus } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import type { Persona } from '../../types'
 import { cn } from '../../lib/utils'
 
@@ -11,6 +12,19 @@ interface PersonaCardProps {
 }
 
 export function PersonaCard({ persona, isSelected, onToggle, compact = false }: PersonaCardProps) {
+  const { t, i18n } = useTranslation('persona')
+  const isZh = i18n.language === 'zh'
+
+  // Get localized persona data
+  const personaKey = persona.id.replace('persona-', '')
+  const localizedName = t(`personas.${personaKey}.name`, { defaultValue: persona.name })
+  const localizedTitle = t(`personas.${personaKey}.title`, { defaultValue: persona.title })
+  const localizedDescription = t(`personas.${personaKey}.description`, { defaultValue: persona.description })
+  const localizedSample = t(`personas.${personaKey}.sample`, { defaultValue: persona.sampleOutput })
+  const localizedTags = isZh
+    ? t(`personas.${personaKey}.tags`, { defaultValue: persona.tags.join(',') }).split(',')
+    : persona.tags
+
   return (
     <motion.div
       layout
@@ -49,10 +63,10 @@ export function PersonaCard({ persona, isSelected, onToggle, compact = false }: 
         </div>
         <div>
           <div className="font-semibold text-sm" style={{ color: 'var(--text-primary)' }}>
-            {persona.name}
+            {localizedName}
           </div>
           <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-            {persona.title}
+            {localizedTitle}
           </div>
         </div>
       </div>
@@ -61,7 +75,7 @@ export function PersonaCard({ persona, isSelected, onToggle, compact = false }: 
         <>
           {/* Description */}
           <p className="text-xs leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>
-            {persona.description}
+            {localizedDescription}
           </p>
 
           {/* Sample output */}
@@ -73,12 +87,12 @@ export function PersonaCard({ persona, isSelected, onToggle, compact = false }: 
               borderLeft: `3px solid ${persona.accentColor}`,
             }}
           >
-            {persona.sampleOutput}
+            {localizedSample}
           </div>
 
           {/* Tags */}
           <div className="flex flex-wrap gap-1.5">
-            {persona.tags.map((tag) => (
+            {localizedTags.map((tag: string) => (
               <span
                 key={tag}
                 className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
@@ -87,7 +101,7 @@ export function PersonaCard({ persona, isSelected, onToggle, compact = false }: 
                   color: persona.accentColor,
                 }}
               >
-                {tag}
+                {tag.trim()}
               </span>
             ))}
           </div>
@@ -106,6 +120,8 @@ export function CustomPersonaCard({
   onChange: (v: string) => void
   onAdd: () => void
 }) {
+  const { t } = useTranslation('persona')
+
   return (
     <div
       className="rounded-card border-2 border-dashed p-4 flex flex-col items-center justify-center gap-3 min-h-[120px]"
@@ -113,10 +129,10 @@ export function CustomPersonaCard({
     >
       <div className="text-center">
         <div className="font-semibold text-sm mb-0.5" style={{ color: 'var(--text-primary)' }}>
-          Custom KOL
+          {t('customKOL.title')}
         </div>
         <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-          Learn from any CT account
+          {t('customKOL.description')}
         </div>
       </div>
       <div className="flex w-full gap-2">
@@ -124,7 +140,7 @@ export function CustomPersonaCard({
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="@handle"
+          placeholder={t('customKOL.placeholder')}
           className="flex-1 text-sm px-3 py-2 rounded-input border focus:outline-none focus:border-[var(--accent-primary)] transition-colors bg-transparent"
           style={{
             borderColor: 'var(--border)',

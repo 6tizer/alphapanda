@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion'
 import { X, ArrowRight, Flame } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useCreateStore } from '../../store/useCreateStore'
 import { useAppStore } from '../../store/useAppStore'
 
 export function Step1Materials() {
+  const { t } = useTranslation('create')
   const { materials, customText, removeMaterial, setCustomText, setStep } = useCreateStore()
   const { setActiveTab } = useAppStore()
 
@@ -12,10 +14,10 @@ export function Step1Materials() {
   return (
     <div>
       <h2 className="text-base font-bold mb-1" style={{ color: 'var(--text-primary)' }}>
-        Step 1: Choose Your Materials
+        {t('step1.title')}
       </h2>
       <p className="text-xs mb-4" style={{ color: 'var(--text-secondary)' }}>
-        Add trending topics or paste custom content
+        {t('step1.description')}
       </p>
 
       {/* Selected materials */}
@@ -55,13 +57,13 @@ export function Step1Materials() {
           style={{ borderColor: 'var(--border)' }}
         >
           <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-            No topics selected yet.{' '}
+            {t('step1.noTopics')}{' '}
             <button
               onClick={() => setActiveTab('feed')}
               className="underline"
               style={{ color: 'var(--accent-primary)' }}
             >
-              Browse Feed
+              {t('step1.browseFeed')}
             </button>
           </p>
         </div>
@@ -70,12 +72,12 @@ export function Step1Materials() {
       {/* Custom text input */}
       <div className="mb-4">
         <label className="text-xs font-semibold mb-1.5 block" style={{ color: 'var(--text-secondary)' }}>
-          Or paste custom content
+          {t('step1.customContent')}
         </label>
         <textarea
           value={customText}
           onChange={(e) => setCustomText(e.target.value)}
-          placeholder="Paste a tweet link, article URL, or any text you want to rework..."
+          placeholder={t('step1.placeholder')}
           rows={3}
           className="w-full text-sm px-3 py-2 rounded-input border focus:outline-none focus:border-[var(--accent-primary)] transition-colors bg-transparent resize-none"
           style={{
@@ -92,7 +94,7 @@ export function Step1Materials() {
         className="w-full py-3 rounded-btn font-bold text-sm flex items-center justify-center gap-2 transition-opacity disabled:opacity-40 text-black"
         style={{ backgroundColor: 'var(--accent-primary)' }}
       >
-        Next: Choose Persona
+        {t('step1.next')}
         <ArrowRight size={16} />
       </button>
     </div>

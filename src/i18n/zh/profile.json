@@ -1,0 +1,32 @@
+{
+  "title": "设置 ⚙️",
+  "subtitle": "配置你的 AlphaPanda 体验",
+  "plan": {
+    "title": "套餐",
+    "free": "免费版",
+    "freeDescription": "每月 10 次生成",
+    "badge": "免费"
+  },
+  "theme": {
+    "title": "主题",
+    "system": "系统",
+    "dark": "深色",
+    "light": "浅色"
+  },
+  "apiKeys": {
+    "title": "API 密钥",
+    "openai": "OpenAI API 密钥",
+    "openaiPlaceholder": "sk-...",
+    "twitter": "Twitter API 密钥",
+    "twitterPlaceholder": "v2 bearer token",
+    "save": "保存密钥"
+  },
+  "history": {
+    "title": "生成历史",
+    "types": {
+      "Tweet": "推文",
+      "Thread": "串推",
+      "Opinion": "观点"
+    }
+  }
+}

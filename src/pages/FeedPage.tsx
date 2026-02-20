@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { AnimatePresence } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 import { useFeedStore } from '../store/useFeedStore'
 import { CategoryTabs } from '../components/feed/CategoryTabs'
 import { FeedCard } from '../components/feed/FeedCard'
@@ -8,6 +9,7 @@ import { SelectedBar } from '../components/feed/SelectedBar'
 import type { Category } from '../types'
 
 export function FeedPage() {
+  const { t } = useTranslation('feed')
   const { items, selectedIds, activeCategory, toggleSelect, setCategory } = useFeedStore()
   const [isLoading, setIsLoading] = useState(true)
 
@@ -28,10 +30,10 @@ export function FeedPage() {
       {/* Header */}
       <div className="mb-4">
         <h1 className="text-xl font-bold mb-0.5" style={{ color: 'var(--text-primary)' }}>
-          Trending in CT 🔥
+          {t('title')}
         </h1>
         <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-          Tap to select content for creation
+          {t('subtitle')}
         </p>
       </div>
 

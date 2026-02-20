@@ -1,0 +1,17 @@
+{
+  "feed": "Feed",
+  "create": "Create",
+  "persona": "Persona",
+  "profile": "Profile",
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "title": "Theme"
+  },
+  "language": {
+    "title": "Language",
+    "zh": "中文",
+    "en": "English"
+  }
+}

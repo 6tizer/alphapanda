@@ -1,13 +1,14 @@
+import { useTranslation } from 'react-i18next'
 import { usePersonaStore } from '../store/usePersonaStore'
 import { PersonaCard, CustomPersonaCard } from '../components/persona/PersonaCard'
 
 export function PersonaPage() {
+  const { t } = useTranslation('persona')
   const { personas, selectedIds, customHandle, toggleSelect, setCustomHandle } = usePersonaStore()
 
   const handleAddCustom = () => {
     if (!customHandle.trim()) return
-    // In MVP, just show a toast-like feedback (no real API)
-    alert(`Coming in v2: AI will learn ${customHandle}'s style! 🐼`)
+    alert(t('customKOL.comingSoon', { handle: customHandle }))
   }
 
   return (
@@ -15,10 +16,10 @@ export function PersonaPage() {
       {/* Header */}
       <div className="mb-4">
         <h1 className="text-xl font-bold mb-0.5" style={{ color: 'var(--text-primary)' }}>
-          Style Studio 🎨
+          {t('title')}
         </h1>
         <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-          Choose up to 3 Personas to blend your content style
+          {t('subtitle')}
         </p>
       </div>
 
@@ -32,10 +33,11 @@ export function PersonaPage() {
             color: 'var(--text-primary)',
           }}
         >
-          <span style={{ color: 'var(--accent-primary)' }}>{selectedIds.length}/3</span> Persona{selectedIds.length > 1 ? 's' : ''} selected
+          <span style={{ color: 'var(--accent-primary)' }}>{selectedIds.length}/3</span>{' '}
+          {t('selected', { count: selectedIds.length, suffix: selectedIds.length > 1 ? 's' : '' })}
           {selectedIds.length === 3 && (
             <span className="ml-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
-              (max reached — selecting more replaces the first)
+              {t('maxReached')}
             </span>
           )}
         </div>

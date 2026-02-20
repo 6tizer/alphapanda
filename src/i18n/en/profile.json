@@ -1,0 +1,32 @@
+{
+  "title": "Settings ⚙️",
+  "subtitle": "Configure your AlphaPanda experience",
+  "plan": {
+    "title": "Plan",
+    "free": "Free tier",
+    "freeDescription": "10 generates/month",
+    "badge": "FREE"
+  },
+  "theme": {
+    "title": "Theme",
+    "system": "System",
+    "dark": "Dark",
+    "light": "Light"
+  },
+  "apiKeys": {
+    "title": "API Keys",
+    "openai": "OpenAI API Key",
+    "openaiPlaceholder": "sk-...",
+    "twitter": "Twitter API Key",
+    "twitterPlaceholder": "v2 bearer token",
+    "save": "Save Keys"
+  },
+  "history": {
+    "title": "Generation History",
+    "types": {
+      "Tweet": "Tweet",
+      "Thread": "Thread",
+      "Opinion": "Opinion"
+    }
+  }
+}

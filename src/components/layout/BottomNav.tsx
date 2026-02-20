@@ -1,18 +1,20 @@
 import { motion } from 'framer-motion'
 import { Flame, Sparkles, User2, Settings } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useAppStore } from '../../store/useAppStore'
 import { cn } from '../../lib/utils'
 import type { Tab } from '../../types'
 
-const tabs: { id: Tab; label: string; icon: typeof Flame }[] = [
-  { id: 'feed', label: 'Feed', icon: Flame },
-  { id: 'create', label: 'Create', icon: Sparkles },
-  { id: 'persona', label: 'Persona', icon: User2 },
-  { id: 'profile', label: 'Profile', icon: Settings },
-]
-
 export function BottomNav() {
+  const { t } = useTranslation('navigation')
   const { activeTab, setActiveTab } = useAppStore()
+
+  const tabs: { id: Tab; label: string; icon: typeof Flame }[] = [
+    { id: 'feed', label: t('feed'), icon: Flame },
+    { id: 'create', label: t('create'), icon: Sparkles },
+    { id: 'persona', label: t('persona'), icon: User2 },
+    { id: 'profile', label: t('profile'), icon: Settings },
+  ]
 
   return (
     <nav

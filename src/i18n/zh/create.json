@@ -1,0 +1,45 @@
+{
+  "title": "内容创作 ✨",
+  "subtitle": "三步打造你的下一个爆款推文",
+  "steps": {
+    "materials": "素材",
+    "persona": "角色",
+    "generate": "生成"
+  },
+  "step1": {
+    "title": "步骤 1：选择素材",
+    "description": "添加热门话题或粘贴自定义内容",
+    "noTopics": "尚未选择话题。",
+    "browseFeed": "浏览动态",
+    "customContent": "粘贴自定义内容",
+    "placeholder": "粘贴推文链接、文章 URL 或任何你想改写的文本...",
+    "next": "下一步：选择角色"
+  },
+  "step2": {
+    "title": "步骤 2：选择角色",
+    "description": "选择最多 3 种风格进行混合（可选）",
+    "back": "返回",
+    "generate": "生成"
+  },
+  "step3": {
+    "title": "步骤 3：生成内容",
+    "description": "选择输出类型并点击生成",
+    "outputTypes": {
+      "tweet": "推文",
+      "thread": "串推",
+      "opinion": "观点",
+      "article": "文章"
+    },
+    "generating": "生成中...",
+    "generated": "已生成 — 可自由编辑",
+    "editPlaceholder": "在此编辑生成的内容...",
+    "actions": {
+      "copy": "复制",
+      "copied": "已复制！",
+      "regen": "重新生成",
+      "image": "图片",
+      "post": "发布"
+    },
+    "backToPersona": "返回角色选择"
+  }
+}

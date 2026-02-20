@@ -1,9 +1,11 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useCreateStore } from '../../store/useCreateStore'
 import { usePersonaStore } from '../../store/usePersonaStore'
 import { PersonaCard } from '../persona/PersonaCard'
 
 export function Step2Persona() {
+  const { t } = useTranslation('create')
   const { selectedPersonaIds, setSelectedPersonaIds, setStep } = useCreateStore()
   const { personas } = usePersonaStore()
 
@@ -21,10 +23,10 @@ export function Step2Persona() {
   return (
     <div>
       <h2 className="text-base font-bold mb-1" style={{ color: 'var(--text-primary)' }}>
-        Step 2: Choose Your Persona
+        {t('step2.title')}
       </h2>
       <p className="text-xs mb-4" style={{ color: 'var(--text-secondary)' }}>
-        Select up to 3 styles to blend (optional)
+        {t('step2.description')}
       </p>
 
       {/* Compact persona grid */}
@@ -48,14 +50,14 @@ export function Step2Persona() {
           style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
         >
           <ArrowLeft size={16} />
-          Back
+          {t('step2.back')}
         </button>
         <button
           onClick={() => setStep(3)}
           className="flex-1 py-3 rounded-btn font-bold text-sm flex items-center justify-center gap-2 text-black"
           style={{ backgroundColor: 'var(--accent-primary)' }}
         >
-          Generate
+          {t('step2.generate')}
           <ArrowRight size={16} />
         </button>
       </div>

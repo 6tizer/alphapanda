@@ -1,10 +1,13 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { Sparkles, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useAppStore } from '../../store/useAppStore'
 import { useFeedStore } from '../../store/useFeedStore'
 import { useCreateStore } from '../../store/useCreateStore'
 
 export function SelectedBar() {
+  const { t } = useTranslation('feed')
+  const { t: tNav } = useTranslation('navigation')
   const { selectedIds, items, clearSelected } = useFeedStore()
   const { setActiveTab } = useAppStore()
   const { setMaterials, setStep } = useCreateStore()
@@ -34,7 +37,7 @@ export function SelectedBar() {
           }}
         >
           <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-            <span style={{ color: 'var(--accent-primary)' }}>{count}</span> item{count > 1 ? 's' : ''} selected
+            <span style={{ color: 'var(--accent-primary)' }}>{count}</span> {t('selected', { count })}
           </span>
           <button
             onClick={handleCreate}
@@ -42,7 +45,7 @@ export function SelectedBar() {
             style={{ backgroundColor: 'var(--accent-primary)' }}
           >
             <Sparkles size={14} />
-            Create
+            {tNav('create')}
           </button>
           <button
             onClick={clearSelected}

@@ -1,17 +1,12 @@
 import { motion } from 'framer-motion'
 import { Sun, Moon, Monitor } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useAppStore } from '../../store/useAppStore'
 import { useTheme } from '../../hooks/useTheme'
 import { PandaLogo } from './PandaLogo'
+import { LanguageSwitcher } from './LanguageSwitcher'
 import { cn } from '../../lib/utils'
 import type { Tab, Theme } from '../../types'
-
-const tabs: { id: Tab; label: string }[] = [
-  { id: 'feed', label: 'Feed' },
-  { id: 'create', label: 'Create' },
-  { id: 'persona', label: 'Persona' },
-  { id: 'profile', label: 'Profile' },
-]
 
 const themeIcons: { value: Theme; icon: typeof Sun }[] = [
   { value: 'light', icon: Sun },
@@ -20,8 +15,16 @@ const themeIcons: { value: Theme; icon: typeof Sun }[] = [
 ]
 
 export function TopNav() {
+  const { t } = useTranslation('navigation')
   const { activeTab, setActiveTab } = useAppStore()
   const { theme, setTheme } = useTheme()
+
+  const tabs: { id: Tab; label: string }[] = [
+    { id: 'feed', label: t('feed') },
+    { id: 'create', label: t('create') },
+    { id: 'persona', label: t('persona') },
+    { id: 'profile', label: t('profile') },
+  ]
 
   const cycleTheme = () => {
     const order: Theme[] = ['system', 'dark', 'light']
@@ -73,15 +76,18 @@ export function TopNav() {
           ))}
         </nav>
 
-        {/* Theme Toggle */}
-        <button
-          onClick={cycleTheme}
-          className="p-2 rounded-btn transition-colors hover:bg-[var(--border)]"
-          title={`Theme: ${theme}`}
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          <ThemeIcon size={18} />
-        </button>
+        {/* Theme Toggle + Language Switcher */}
+        <div className="flex items-center gap-1">
+          <LanguageSwitcher />
+          <button
+            onClick={cycleTheme}
+            className="p-2 rounded-btn transition-colors hover:bg-[var(--border)]"
+            title={`Theme: ${theme}`}
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            <ThemeIcon size={18} />
+          </button>
+        </div>
       </div>
     </header>
   )

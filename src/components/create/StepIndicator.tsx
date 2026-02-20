@@ -1,14 +1,17 @@
 import { motion } from 'framer-motion'
 import { Check } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { cn } from '../../lib/utils'
 
-const steps = [
-  { n: 1, label: 'Materials' },
-  { n: 2, label: 'Persona' },
-  { n: 3, label: 'Generate' },
-]
-
 export function StepIndicator({ current }: { current: number }) {
+  const { t } = useTranslation('create')
+
+  const steps = [
+    { n: 1, label: t('steps.materials') },
+    { n: 2, label: t('steps.persona') },
+    { n: 3, label: t('steps.generate') },
+  ]
+
   return (
     <div className="flex items-center gap-0 mb-6">
       {steps.map((step, i) => {

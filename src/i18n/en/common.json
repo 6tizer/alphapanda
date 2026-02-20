@@ -1,0 +1,17 @@
+{
+  "appName": "AlphaPanda",
+  "loading": "Loading...",
+  "save": "Save",
+  "cancel": "Cancel",
+  "copy": "Copy",
+  "copied": "Copied!",
+  "back": "Back",
+  "next": "Next",
+  "generate": "Generate",
+  "regenerate": "Regenerate",
+  "comingSoon": "Coming soon",
+  "comingSoonV2": "Coming in v2",
+  "browse": "Browse",
+  "or": "or",
+  "maxReached": "Max reached"
+}

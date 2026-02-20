@@ -1,0 +1,45 @@
+{
+  "title": "Content Creator ✨",
+  "subtitle": "Three steps to your next alpha post",
+  "steps": {
+    "materials": "Materials",
+    "persona": "Persona",
+    "generate": "Generate"
+  },
+  "step1": {
+    "title": "Step 1: Choose Your Materials",
+    "description": "Add trending topics or paste custom content",
+    "noTopics": "No topics selected yet.",
+    "browseFeed": "Browse Feed",
+    "customContent": "Or paste custom content",
+    "placeholder": "Paste a tweet link, article URL, or any text you want to rework...",
+    "next": "Next: Choose Persona"
+  },
+  "step2": {
+    "title": "Step 2: Choose Your Persona",
+    "description": "Select up to 3 styles to blend (optional)",
+    "back": "Back",
+    "generate": "Generate"
+  },
+  "step3": {
+    "title": "Step 3: Generate Content",
+    "description": "Choose output type and hit Generate",
+    "outputTypes": {
+      "tweet": "Tweet",
+      "thread": "Thread",
+      "opinion": "Opinion",
+      "article": "Article"
+    },
+    "generating": "Generating...",
+    "generated": "Generated — edit freely",
+    "editPlaceholder": "Edit generated content here...",
+    "actions": {
+      "copy": "Copy",
+      "copied": "Copied!",
+      "regen": "Regen",
+      "image": "Image",
+      "post": "Post"
+    },
+    "backToPersona": "Back to Persona"
+  }
+}

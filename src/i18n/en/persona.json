@@ -1,0 +1,56 @@
+{
+  "title": "Style Studio 🎨",
+  "subtitle": "Choose up to 3 Personas to blend your content style",
+  "selected": "{{count}}/3 Persona{{suffix}} selected",
+  "maxReached": "(max reached — selecting more replaces the first)",
+  "customKOL": {
+    "title": "Custom KOL",
+    "description": "Learn from any CT account",
+    "placeholder": "@handle",
+    "comingSoon": "Coming in v2: AI will learn {{handle}}'s style! 🐼"
+  },
+  "personas": {
+    "degen": {
+      "name": "Degen Max",
+      "title": "High-Risk Trader",
+      "description": "100x or zero. No in-between.",
+      "sample": "This coin either retires me or puts me on ramen. Either way, I'm in! 🚀",
+      "tags": ["High-Risk", "Meme", "100x"]
+    },
+    "analyst": {
+      "name": "Alpha Analyst",
+      "title": "On-Chain Researcher",
+      "description": "Data-driven insights with technical depth.",
+      "sample": "TVL is up 34% but funding rates suggest a short squeeze incoming. Caution needed. 📊",
+      "tags": ["Data", "Research", "Fundamentals"]
+    },
+    "shitposter": {
+      "name": "CT Shitposter",
+      "title": "Meme Lord",
+      "description": "If it doesn't make you laugh or angry, it's not worth posting.",
+      "sample": "Vitalik looking at your portfolio and shaking his head. 😂",
+      "tags": ["Humor", "Satire", "Viral"]
+    },
+    "whale": {
+      "name": "Whale Watcher",
+      "title": "Institutional Lens",
+      "description": "Tracking smart money. Large transfers, ETF flows, smart contracts.",
+      "sample": "Just detected 50M USDC moved to an exchange. Institutions are moving. 👀",
+      "tags": ["Whale", "Institutional", "Smart Money"]
+    },
+    "educator": {
+      "name": "DeFi Educator",
+      "title": "Learn & Earn",
+      "description": "Breaking down complex DeFi concepts. Threads, guides, explainers.",
+      "sample": "Why is everyone talking about LSTs? A thread 🧵 (5 min read, save you money)",
+      "tags": ["Education", "Thread", "DeFi"]
+    },
+    "philosopher": {
+      "name": "Crypto Philosopher",
+      "title": "Macro Thinker",
+      "description": "Deep thoughts on money, society, and the future.",
+      "sample": "Bitcoin isn't about getting rich quick. It's about opting out of a broken system. 🧠",
+      "tags": ["Macro", "Philosophy", "Long-term"]
+    }
+  }
+}

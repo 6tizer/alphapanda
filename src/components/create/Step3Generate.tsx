@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, Copy, RefreshCw, Share2, Image, Check } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useCreateStore } from '../../store/useCreateStore'
 import { usePersonaStore } from '../../store/usePersonaStore'
 import { PandaLoader } from './PandaLoader'
@@ -9,13 +10,15 @@ import type { OutputType } from '../../types'
 import { cn } from '../../lib/utils'
 
 const outputTypes: { id: OutputType; label: string; emoji: string }[] = [
-  { id: 'tweet', label: 'Tweet', emoji: '🐦' },
-  { id: 'thread', label: 'Thread', emoji: '🧵' },
-  { id: 'opinion', label: 'Opinion', emoji: '💭' },
-  { id: 'article', label: 'Article', emoji: '📝' },
+  { id: 'tweet', label: 'create:step3.outputTypes.tweet', emoji: '🐦' },
+  { id: 'thread', label: 'create:step3.outputTypes.thread', emoji: '🧵' },
+  { id: 'opinion', label: 'create:step3.outputTypes.opinion', emoji: '💭' },
+  { id: 'article', label: 'create:step3.outputTypes.article', emoji: '📝' },
 ]
 
 export function Step3Generate() {
+  const { t } = useTranslation('create')
+  const { t: tCommon } = useTranslation('common')
   const {
     outputType,
     setOutputType,
@@ -54,10 +57,10 @@ export function Step3Generate() {
   return (
     <div>
       <h2 className="text-base font-bold mb-1" style={{ color: 'var(--text-primary)' }}>
-        Step 3: Generate Content
+        {t('step3.title')}
       </h2>
       <p className="text-xs mb-4" style={{ color: 'var(--text-secondary)' }}>
-        Choose output type and hit Generate
+        {t('step3.description')}
       </p>
 
       {/* Selected personas (if any) */}
@@ -91,7 +94,7 @@ export function Step3Generate() {
             }}
           >
             <span className="text-lg">{type.emoji}</span>
-            {type.label}
+            {t(type.label)}
           </button>
         ))}
       </div>
@@ -108,10 +111,10 @@ export function Step3Generate() {
             <motion.span animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}>
               🐼
             </motion.span>
-            Generating...
+            {t('step3.generating')}
           </>
         ) : (
-          <>🐼 Generate</>
+          <>🐼 {tCommon('generate')}</>
         )}
       </button>
 
@@ -145,11 +148,12 @@ export function Step3Generate() {
                 className="text-xs font-semibold mb-2 flex items-center gap-1.5"
                 style={{ color: 'var(--accent-primary)' }}
               >
-                ✨ Generated — edit freely
+                ✨ {t('step3.generated')}
               </div>
               <textarea
                 value={editableContent}
                 onChange={(e) => setEditableContent(e.target.value)}
+                placeholder={t('step3.editPlaceholder')}
                 className="w-full text-sm leading-relaxed bg-transparent focus:outline-none resize-none"
                 style={{ color: 'var(--text-primary)', minHeight: '120px' }}
               />
@@ -163,7 +167,7 @@ export function Step3Generate() {
                 style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}
               >
                 {copied ? <Check size={14} color="var(--accent-primary)" /> : <Copy size={14} />}
-                {copied ? 'Copied!' : 'Copy'}
+                {copied ? t('step3.actions.copied') : t('step3.actions.copy')}
               </button>
               <button
                 onClick={generate}
@@ -171,25 +175,25 @@ export function Step3Generate() {
                 style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}
               >
                 <RefreshCw size={14} />
-                Regen
+                {t('step3.actions.regen')}
               </button>
               <button
                 disabled
                 className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-btn text-xs font-semibold border opacity-40 cursor-not-allowed"
                 style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
-                title="Coming in v2"
+                title={tCommon('comingSoon')}
               >
                 <Image size={14} />
-                Image
+                {t('step3.actions.image')}
               </button>
               <button
                 disabled
                 className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-btn text-xs font-semibold border opacity-40 cursor-not-allowed"
                 style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
-                title="Coming in v2"
+                title={tCommon('comingSoon')}
               >
                 <Share2 size={14} />
-                Post
+                {t('step3.actions.post')}
               </button>
             </div>
           </motion.div>
@@ -203,7 +207,7 @@ export function Step3Generate() {
         style={{ color: 'var(--text-secondary)' }}
       >
         <ArrowLeft size={14} />
-        Back to Persona
+        {t('step3.backToPersona')}
       </button>
     </div>
   )
